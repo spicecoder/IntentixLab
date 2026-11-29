@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intention Space Cube · IntentixLab</title>
+<meta name="description" content="A 2×2 cube as a metaphor for Intention Space: every application is a mix of Intentions, Pulses, Signals, Design Nodes, CPUX and Architecture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://intentixlab.com"><span class="brand-mark" aria-hidden="true">
+    <i style="background:#ff6a00"></i><i style="background:#0046ad"></i><i style="background:#ffd500"></i>
+    <i style="background:#009b48"></i><i style="background:#7a4a24"></i><i style="background:#fff;border:1px solid #bbb"></i></span>IntentixLab</a>
+  <nav><a href="index.html" aria-current="page">The cube</a><a href="guide.html">2×2 practice guide</a></nav>
+</header>
+
+<main>
+  <section class="band">
+    <h1>Every application is a scrambled cube</h1>
+    <p class="lede">Each face of this 2×2 is one dimension of Intention Space. Architecture is the base. Turn the faces and every view becomes a mix of dimensions, which is how any real application looks.</p>
+    <div id="cube"></div>
+  </section>
+
+  <section class="band">
+    <h2>Six dimensions, six faces</h2>
+    <div class="dims" id="dims"></div>
+  </section>
+
+  <section class="band">
+    <h2>Three bridges from concern to engineering</h2>
+    <p>Opposite faces never meet at a corner, so no piece carries both colours of a pair. Each pair works as one faculty: an axis that bridges a state of concern to the engineering discipline. Any concern sits somewhere on all three axes.</p>
+    <div class="pairs">
+      <div class="pair">
+        <div class="chips"><span class="chip"><i style="background:#fff"></i>Architecture</span>↔<span class="chip"><i style="background:#ffd500"></i>Signals</span></div>
+        <b>Ground.</b> What the system is built on, and what it makes observable: purpose and observation together, carried as signals.
+      </div>
+      <div class="pair">
+        <div class="chips"><span class="chip"><i style="background:#ff6a00"></i>Intentions</span>↔<span class="chip"><i style="background:#7a4a24"></i>CPUX</span></div>
+        <b>Direction.</b> Purpose, and the process that carries it out: what is meant, and the common path that runs.
+      </div>
+      <div class="pair">
+        <div class="chips"><span class="chip"><i style="background:#0046ad"></i>Pulses</span>↔<span class="chip"><i style="background:#009b48"></i>Design Nodes</span></div>
+        <b>Change.</b> Observation, and the means to act on it: the facts that are seen, and the nodes that mutate state.
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Reading the cube</h2>
+    <p><b>No centres, only corners.</b> A 2×2 has no fixed centre pieces. It is made of eight corners, and every corner carries exactly three dimensions. No piece belongs to just one.</p>
+    <p><b>Every view is a mix.</b> From any angle you see at least two faces at once. Scramble it and each single face shows several dimensions. That is the everyday state of an application.</p>
+    <p><b>A state of concern always holds one of each pair.</b> Look at any three faces together. However the cube is scrambled, you will see at least one of Architecture or Signals, one of Intentions or CPUX, and one of Pulses or Design Nodes. A view of Architecture alone is impossible.</p>
+    <p class="note">Why it holds: opposite faces never meet at a corner, so every corner carries exactly one colour from each opposite pair. The corner pointing at you shows all three of its stickers, so that one piece alone shows a member of every pair. An exhaustive check of all 3,674,160 positions of a 2×2 confirms it. In that check, all six colours were visible in 73.9% of positions, five in 25.3%, four in 0.8%, and only three in 36 positions, the solved cube among them.</p>
+    <p><b>A concern brings in the other two axes.</b> Architecture never shows up alone. It always comes with something from Direction (Intentions or CPUX) and something from Change (Pulses or Design Nodes).</p>
+    <p><b>Turning away from one pole brings in its opposite.</b> When Architecture leaves the view, Signals must be in it. When Intentions leave, CPUX is there. When Pulses leave, Design Nodes are there. A state of concern can't lose a dimension; it can only shift which pole of each axis is showing.</p>
+    <p><b>Aligning is not separating.</b> A solved cube shows one dimension per face, but each piece still holds three. Alignment organises the dimensions; it never removes them.</p>
+    <p><b>Architecture first.</b> The reliable way to solve a 2×2 is to build the white base first, then settle the top. The <a href="guide.html">practice guide</a> follows that order.</p>
+    <p class="note">This is a teaching metaphor, not a formal model. Intention Space and Context Dynamic Algebra are described in the essays at <a href="https://intentixlab.com">intentixlab.com</a>. The cube's move structure is not claimed to match them.</p>
+  </section>
+</main>
+
+<footer class="band">IntentixLab · Intention Space Cube · open source, no tracking, no dependencies.</footer>
+
+<script src="assets/cube.js"></script>
+<script>
+{
+  const D = IntentionCube.DIMS;
+  const where = { D: 'Base (bottom)', U: 'Top', R: 'Right', L: 'Left', F: 'Front', B: 'Back' };
+  const about = {
+    D: 'Why the system exists and how it is built. Everything else is aligned against it.',
+    R: 'The carriers: named intent that a signal travels under.',
+    B: 'The payload: small trivalent facts (Y / N / U) carried inside a signal.',
+    U: 'An intention plus its pulse set: the unit that actually moves between participants.',
+    F: 'Black-box signal processors, human or machine, woken when a gatekeeper matches.',
+    L: 'The Common Path of Understanding and Execution: the order in which it all runs.'
+  };
+  const order = ['D', 'R', 'B', 'U', 'F', 'L'];
+  document.getElementById('dims').innerHTML = order.map(k => `
+    <div class="dim"><span class="sw" style="background:${D[k].color};color:${D[k].ink}">${D[k].short}</span>
+      <b>${D[k].name}</b><small>${where[k]} face · ${k}</small><p>${about[k]}</p></div>`).join('');
+  IntentionCube.mount(document.getElementById('cube'));
+}
+</script>
+</body>
+</html>

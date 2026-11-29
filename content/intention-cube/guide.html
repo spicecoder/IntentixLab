@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2×2 Practice Guide · IntentixLab</title>
+<meta name="description" content="A short beginner method for the 2×2 cube, with drills you can run on the Intention Space Cube simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://intentixlab.com"><span class="brand-mark" aria-hidden="true">
+    <i style="background:#ff6a00"></i><i style="background:#0046ad"></i><i style="background:#ffd500"></i>
+    <i style="background:#009b48"></i><i style="background:#7a4a24"></i><i style="background:#fff;border:1px solid #bbb"></i></span>IntentixLab</a>
+  <nav><a href="index.html">The cube</a><a href="guide.html" aria-current="page">2×2 practice guide</a></nav>
+</header>
+
+<main class="band">
+  <h1>Solve the 2×2: Architecture first</h1>
+  <p class="lede">Three stages and three short algorithms. Each stage has a drill that sets the cube up for you, so you can practise just that step.</p>
+
+  <div class="guide">
+    <div class="sticky"><div id="cube"></div></div>
+
+    <div>
+      <div class="step">
+        <h3>Before you start</h3>
+        <ul>
+          <li>Hold the cube as it starts: <b>Signals</b> (yellow) on top, <b>Architecture</b> (white) at the base, <b>Design Nodes</b> (green) facing you.</li>
+          <li><code>U D R L F B</code> turn the Up, Down, Right, Left, Front or Back face <b>clockwise</b>, as if you were looking straight at that face.</li>
+          <li><code>'</code> means counter-clockwise, and <code>2</code> means a half turn.</li>
+          <li><code>y</code> turns the whole cube, so you can bring a different side to the front without changing anything.</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <h3>1 · Build the Architecture base <span class="tag" style="background:#fff;color:#333;border:1px solid #ccc">white</span></h3>
+        <p class="goal">Goal: four white stickers on the bottom, with the side colours of the bottom layer matching in pairs.</p>
+        <ol>
+          <li>Find a top-layer corner with a white sticker on it.</li>
+          <li>Turn <code>U</code> until it sits directly above the empty slot at <b>front-right-bottom</b>. Use <code>y</code> to choose which slot is front-right.</li>
+          <li>Repeat the algorithm until the corner drops in with white facing down. This takes 1 to 5 repeats.</li>
+          <li>The first corner can go anywhere. Each later corner must match the side colours of the corner beside it.</li>
+        </ol>
+        <div class="alg"><code>R U R' U'</code><button class="go" data-run="R U R' U'">Run on cube</button></div>
+        <p class="goal">Stuck case: a white corner is in the bottom layer but wrong. Hold it at front-right-bottom and run the algorithm once to lift it out.</p>
+        <button class="drill" data-setup="R U R' U'">Drill: knock one corner out</button>
+        <span class="goal">Then press Run five times. The algorithm repeats every 6 runs.</span>
+      </div>
+
+      <div class="step">
+        <h3>2 · Place the Signals corners <span class="tag" style="background:#ffd500;color:#4a3c00">yellow</span></h3>
+        <p class="goal">Goal: each top corner sits in the right place. Twist doesn't matter yet.</p>
+        <ol>
+          <li>A top corner is <b>placed</b> when its two side colours match the side colours of the Architecture layer below it.</li>
+          <li>Turn <code>U</code> until at least one corner is placed. If no <code>U</code> position gives one, run the algorithm once from anywhere and look again.</li>
+          <li>Hold the placed corner at <b>front-right-top</b> and run the algorithm. Repeat once if needed.</li>
+        </ol>
+        <div class="alg"><code>U R U' L' U R' U' L</code><button class="go" data-run="U R U' L' U R' U' L">Run on cube</button></div>
+        <button class="drill" data-setup="L' U R U' L U R' U'">Drill: three corners out of place</button>
+        <span class="goal">Solve it with one run.</span>
+      </div>
+
+      <div class="step">
+        <h3>3 · Twist the Signals to face up <span class="tag" style="background:#ffd500;color:#4a3c00">yellow</span></h3>
+        <p class="goal">Goal: yellow on top for all four corners, so the whole cube is aligned.</p>
+        <ol>
+          <li>Hold an untwisted corner at <b>front-right-top</b>.</li>
+          <li>Repeat the algorithm until that corner shows yellow on top. This takes 2 or 4 repeats. The bottom will look broken for now, which is expected.</li>
+          <li>Turn <b>only</b> <code>U</code> to bring the next untwisted corner to front-right. Don't rotate the whole cube.</li>
+          <li>When all four show yellow, the base repairs itself. Turn <code>U</code> to line up the top.</li>
+        </ol>
+        <div class="alg"><code>R' D' R D</code><button class="go" data-run="R' D' R D">Run on cube</button></div>
+        <button class="drill" data-setup="R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'">Drill: two twisted corners</button>
+        <span class="goal">Start with the corner at front-right.</span>
+      </div>
+
+      <div class="step">
+        <h3>4 · Put it together</h3>
+        <p>Press <b>Scramble</b> on the cube and solve it with stages 1, 2 and 3. The badge turns green and says <b>Aligned!</b> when you finish.</p>
+        <p class="goal">In Intention Space terms, the base is laid first, then Signals find their places, then they all face the same way. The pieces still carry three dimensions each: alignment organises them, it doesn't separate them.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="band">IntentixLab · <a href="index.html">Intention Space Cube</a> · practise with the simulator, then try a physical 2×2.</footer>
+
+<script src="assets/cube.js"></script>
+<script>
+{
+  const cube = IntentionCube.mount(document.getElementById('cube'), { compact: true });
+  document.querySelectorAll('[data-run]').forEach(b => b.addEventListener('click', () => cube.run(b.dataset.run)));
+  document.querySelectorAll('[data-setup]').forEach(b => b.addEventListener('click', () => {
+    cube.setup(b.dataset.setup);
+    if (matchMedia('(max-width: 900px)').matches) document.getElementById('cube').scrollIntoView({ behavior: 'smooth' });
+  }));
+}
+</script>
+</body>
+</html>
