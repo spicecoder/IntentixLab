@@ -97,3 +97,6 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .ic-nf{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#0d0f12;padding:3px;border-radius:6px;aspect-ratio:1}
 .ic-nf span{border-radius:3px;display:grid;place-items:center;font-size:9px;font-weight:700;overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.sol{margin-top:6px}
+.sol summary{cursor:pointer;font-weight:500;font-size:14px;min-height:40px;display:inline-flex;align-items:center;color:var(--mute)}
+.sol summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}

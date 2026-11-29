@@ -56,4 +56,4 @@ The cube proves one thing: on a 2×2, any three-face view holds a pole of every 
 
 Still, a good metaphor earns its place by making a claim checkable. This one did. It took a loose intuition, that everything is always a mix, and turned it into a sharper one: you can shift which pole is showing, but you can never be only one dimension.
 
-The simulator and the script that checks every position are open source. Scramble the cube, look at any corner, and see for yourself.
+The simulator and the script that checks every position are open source. Scramble the cube, look at any corner, and see for yourself. A short practice guide comes with it: it builds the Architecture base first, and each step has a drill with its solution, which you can play on the cube.
