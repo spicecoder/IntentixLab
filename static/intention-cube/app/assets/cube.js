@@ -46,11 +46,16 @@
       </div>
       <div class="ic-side">
         <div class="ic-panel">
-          <h3>Face turns</h3>
-          <div class="ic-moves">${['U', 'D', 'R', 'L', 'F', 'B'].flatMap(f => [f, f + "'", f + '2']).map(m =>
-            `<button type="button" class="ic-f${dark(m[0]) ? ' dk' : ''}" style="background:${DIMS[m[0]].color}" data-m="${m}" title="${DIMS[m[0]].name}">${m}</button>`).join('')}</div>
-          <h3>Whole-cube rotations</h3>
-          <div class="ic-moves">${['x', "x'", 'y', "y'", 'z', "z'"].map(m => `<button type="button" data-m="${m}">${m}</button>`).join('')}</div>
+          <h3>1 · Choose a face <span class="ic-selname"></span></h3>
+          <div class="ic-faces" role="radiogroup" aria-label="Face to turn">${['U', 'D', 'R', 'L', 'F', 'B'].map(f =>
+            `<button type="button" role="radio" class="ic-f${dark(f) ? ' dk' : ''}" style="background:${DIMS[f].color}" data-sel="${f}" title="${DIMS[f].name}">${f}</button>`).join('')}
+            ${['x', 'y', 'z'].map(f => `<button type="button" role="radio" class="ic-w" data-sel="${f}" title="Whole cube, like ${ROT_AXIS[f]}">${f}</button>`).join('')}</div>
+          <h3>2 · Choose a turn</h3>
+          <div class="ic-turns">
+            <button type="button" class="ic-turn" data-dir=""><b>↻ 90°</b><small></small></button>
+            <button type="button" class="ic-turn" data-dir="2"><b>180°</b><small></small></button>
+            <button type="button" class="ic-turn" data-dir="'"><b>↺ 90°</b><small></small></button>
+          </div>
         </div>
         <div class="ic-panel">
           <div class="ic-row">
@@ -63,10 +68,10 @@
             <span class="ic-opts"><label><input type="checkbox" data-o="labels" ${opts.labels ? 'checked' : ''}> Labels</label>
             <label><input type="checkbox" data-o="fast"> Fast</label></span></div>
         </div>
-        <div class="ic-panel">
-          <h3>Unfolded view</h3>
+        <details class="ic-panel ic-netbox"${opts.compact ? '' : ' open'}>
+          <summary>Unfolded view</summary>
           <div class="ic-net"></div>
-        </div>
+        </details>
       </div>`;
 
     const stage = root.querySelector('.ic-stage'), view = root.querySelector('.ic-view');
@@ -217,7 +222,21 @@
     // Reset, then apply a set-up sequence quickly without recording it (for practice drills).
     function setup(alg) { if (busy) return; reset(); split(alg).forEach(m => enqueue(m, false, 60)); }
 
-    root.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => enqueue(b.dataset.m)));
+    // Face + turn picker
+    let sel = 'R';
+    const selName = root.querySelector('.ic-selname');
+    function select(f) {
+      sel = f;
+      root.querySelectorAll('[data-sel]').forEach(b => {
+        const on = b.dataset.sel === f;
+        b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+      });
+      selName.textContent = DIMS[f] ? `· ${DIMS[f].name}` : `· whole cube, like ${ROT_AXIS[f]}`;
+      root.querySelectorAll('.ic-turn').forEach(b => { b.querySelector('small').textContent = f + b.dataset.dir; });
+    }
+    root.querySelectorAll('[data-sel]').forEach(b => b.addEventListener('click', () => select(b.dataset.sel)));
+    root.querySelectorAll('.ic-turn').forEach(b => b.addEventListener('click', () => enqueue(sel + b.dataset.dir)));
+    select('R');
     root.querySelector('[data-a=scramble]').addEventListener('click', scramble);
     root.querySelector('[data-a=undo]').addEventListener('click', undo);
     root.querySelector('[data-a=reset]').addEventListener('click', reset);
@@ -229,8 +248,8 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
       const k = e.key.toUpperCase();
-      if ('UDRLFB'.includes(k)) enqueue(k + (e.shiftKey ? "'" : ''));
-      else if ('XYZ'.includes(k)) enqueue(k.toLowerCase() + (e.shiftKey ? "'" : ''));
+      if ('UDRLFB'.includes(k)) { select(k); enqueue(k + (e.shiftKey ? "'" : '')); }
+      else if ('XYZ'.includes(k)) { select(k.toLowerCase()); enqueue(k.toLowerCase() + (e.shiftKey ? "'" : '')); }
     });
 
     const ro = new ResizeObserver(size); ro.observe(stage);

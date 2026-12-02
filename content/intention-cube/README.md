@@ -18,37 +18,24 @@ A 2×2 has no centre pieces. It has only eight corners, and each corner carries 
 ## Pages
 
 - `index.html`: the cube, the six dimensions, and how to read the metaphor.
-- `guide.html`: a three-stage 2×2 beginner method (Architecture first), with "Run on cube" buttons and set-up drills for each stage.
+- `guide.html`: a three-stage 2×2 beginner method (Architecture first), shown one step at a time, with "Run on cube" buttons, set-up drills and playable solutions.
 
 ## Features
 
-- All 18 face turns (`U D R L F B`, with `'` and `2`), plus whole-cube rotations `x y z`
+- Pick a face (`U D R L F B`, or the whole cube with `x y z`), then pick a turn: ↻ 90°, 180° or ↺ 90°
 - Drag to rotate the view, and double-click to reset it
 - Keyboard: a face letter turns that face, adding Shift makes it prime, and Ctrl/Cmd+Z undoes
 - Scramble, undo, reset, a move counter, and an unfolded six-face view
 - Dimension labels on the stickers, which you can switch off
 - Plain HTML, CSS and JavaScript with no build step and no dependencies (only Google Fonts loads from outside)
 
-## Publish on GitHub Pages
+## Publishing with the main site
 
-1. Create a new repository, for example `intention-cube`.
-2. Upload the contents of this folder to the repository root, including the hidden `.nojekyll` file.
-   ```bash
-   git init
-   git add .
-   git commit -m "Intention Space Cube"
-   git branch -M main
-   git remote add origin https://github.com/<your-account>/intention-cube.git
-   git push -u origin main
-   ```
-3. On GitHub, go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then pick `main` and `/ (root)`, and save.
-4. After a minute the site is live at `https://<your-account>.github.io/intention-cube/`.
+The public entry pages are `index.md` and `guide.md`. The section label and order live in `_meta.json`; the home page also links to the section.
 
-To show it on intentixlab.com, link to that address or embed it:
+The standalone interactive HTML and its CSS/JavaScript live in `static/intention-cube/app/`. The standard build copies them into `dist/intention-cube/app/`, and the Markdown pages embed them in frames to keep the cube styles separate from the site's navigation. Edit these static files to change the simulator or the detailed six-dimension article.
 
-```html
-<iframe src="https://<your-account>.github.io/intention-cube/" width="100%" height="900" style="border:0"></iframe>
-```
+Run `npm run build` from the site root. The existing GitHub Pages workflow publishes `dist/`; no separate repository or installation is needed. README files and private (`_` or `.` prefixed) content paths are excluded from page generation, navigation, search and the sitemap. This README and `tools/` remain local documentation and verification sources.
 
 ## Reusing the cube
 

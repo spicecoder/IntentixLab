@@ -184,7 +184,8 @@ This keeps each note portable as:
 
 The current generator in `scripts/build.js` guarantees:
 
-- every `.md` file under `content/` becomes an `.html` page under `dist/`
+- public `.md` files under `content/` become `.html` pages under `dist/`; README files and paths with `_` or `.` prefixed components are excluded from page generation, navigation, search, and the sitemap
+- standalone interactive tools can live under `static/` and be embedded by Markdown pages; static assets are copied to the matching path under `dist/`
 - `title` controls page title and navigation label
 - `description` controls the HTML meta description and search summary fallback
 - `order` controls navigation order inside the section

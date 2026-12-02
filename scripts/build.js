@@ -178,6 +178,13 @@ function renderMetaTags({ title, description, frontmatter, href }) {
   return meta.join('\n  ');
 }
 
+// Documentation and private sources are never public pages.
+function isPublicMarkdown(relPath) {
+  return relPath.endsWith('.md') &&
+    !relPath.split(/[\\/]/).some(part => part.startsWith('.') || part.startsWith('_')) &&
+    !/^readme(?:[.-]|$)/i.test(path.basename(relPath));
+}
+
 // ─── Build Navigation Tree from Directory Structure ──────────────
 
 function buildNavTree(contentDir) {
@@ -196,6 +203,7 @@ function buildNavTree(contentDir) {
     if (entry.isDirectory()) {
       const entryPath = path.join(contentDir, entry.name);
       const children = buildNavTree(entryPath);
+      if (!children.length && !fs.existsSync(path.join(entryPath, 'index.md'))) continue;
       const indexPath = path.join(entryPath, 'index.md');
       const hasIndex = fs.existsSync(indexPath);
       const relDir = path.relative(CONFIG.contentDir, entryPath);
@@ -218,7 +226,7 @@ function buildNavTree(contentDir) {
         href: hasIndex ? `/${relDir}/index.html` : null,
         children,
       });
-    } else if (entry.name.endsWith('.md') && entry.name !== 'index.md') {
+    } else if (isPublicMarkdown(entry.name) && entry.name !== 'index.md') {
       const filePath = path.join(contentDir, entry.name);
       const raw = fs.readFileSync(filePath, 'utf-8');
       const { data } = matter(raw);
@@ -480,7 +488,7 @@ function build() {
   const headerHtml = readTemplate('header');
   const footerHtml = readTemplate('footer');
   const navTree = buildNavTree(CONFIG.contentDir);
-  const mdFiles = globSync('**/*.md', { cwd: CONFIG.contentDir });
+  const mdFiles = globSync('**/*.md', { cwd: CONFIG.contentDir }).filter(isPublicMarkdown);
   console.log(`  Found ${mdFiles.length} markdown file(s)\n`);
 
   const allPages = [];

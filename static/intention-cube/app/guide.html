@@ -26,7 +26,14 @@
     <div class="sticky"><div id="cube"></div></div>
 
     <div>
-      <div class="step">
+      <div class="tabs" role="tablist" aria-label="Guide steps">
+        <button role="tab" id="tab-0" aria-controls="step-0" aria-selected="true">Start</button>
+        <button role="tab" id="tab-1" aria-controls="step-1" aria-selected="false">1 · Base</button>
+        <button role="tab" id="tab-2" aria-controls="step-2" aria-selected="false">2 · Place</button>
+        <button role="tab" id="tab-3" aria-controls="step-3" aria-selected="false">3 · Twist</button>
+        <button role="tab" id="tab-4" aria-controls="step-4" aria-selected="false">4 · Solve</button>
+      </div>
+      <div class="step" role="tabpanel" id="step-0" aria-labelledby="tab-0">
         <h3>Before you start</h3>
         <ul>
           <li>Hold the cube as it starts: <b>Signals</b> (yellow) on top, <b>Architecture</b> (white) at the base, <b>Design Nodes</b> (green) facing you.</li>
@@ -34,18 +41,30 @@
           <li><code>'</code> means counter-clockwise, and <code>2</code> means a half turn.</li>
           <li><code>y</code> turns the whole cube, so you can bring a different side to the front without changing anything.</li>
         </ul>
+        <div class="memo">
+          <b>One pattern to remember: <code>[A, B] = A B A' B'</code></b>
+          <p>Do A, do B, undo A, undo B. This pattern, a <em>commutator</em>, changes only the pieces that A and B both touch. Every algorithm in this guide is one, so you remember three short words instead of three sequences:</p>
+          <ul>
+            <li><b>Stage 1:</b> <code>[R, U]</code></li>
+            <li><b>Stage 2:</b> <code>[X, L']</code>, where <code>X = U R U'</code> is a "lift, turn, put back" block</li>
+            <li><b>Stage 3:</b> <code>[R', D']</code>, which is stage 1 seen in a mirror</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="step">
+      <div class="step" role="tabpanel" id="step-1" aria-labelledby="tab-1" hidden>
         <h3>1 · Build the Architecture base <span class="tag" style="background:#fff;color:#333;border:1px solid #ccc">white</span></h3>
         <p class="goal">Goal: four white stickers on the bottom, with the side colours of the bottom layer matching in pairs.</p>
         <ol>
           <li>Find a top-layer corner with a white sticker on it.</li>
-          <li>Turn <code>U</code> until it sits directly above the empty slot at <b>front-right-bottom</b>. Use <code>y</code> to choose which slot is front-right.</li>
-          <li>Repeat the algorithm until the corner drops in with white facing down. This takes 1 to 5 repeats.</li>
+          <li>Pick the bottom corner position you want to fill, and turn the whole cube with <code>y</code> until it is at <b>front-right-bottom</b>. Every position always holds some piece: you are replacing whatever is there with the white corner that belongs there.</li>
+          <li>Turn <code>U</code> until your white corner sits directly above that position, at <b>front-right-top</b>.</li>
+          <li>Repeat the algorithm until the corner drops into place with white facing down. The piece that was there moves up to the top layer. This takes 1 to 5 repeats.</li>
           <li>The first corner can go anywhere. Each later corner must match the side colours of the corner beside it.</li>
         </ol>
         <div class="alg"><code>R U R' U'</code><button class="go" data-run="R U R' U'">Run on cube</button></div>
+        <div class="memo"><b>Remember it as <code>[R, U]</code></b>
+          <p>Right face up, top face left, right face back down, top face back. Four turns that undo each other, except where R and U overlap: the front-right corner.</p></div>
         <p class="goal">Stuck case: a white corner is in the bottom layer but wrong. Hold it at front-right-bottom and run the algorithm once to lift it out.</p>
         <button class="drill" data-setup="R U R' U'">Drill: knock one corner out</button>
         <span class="goal">Then press Run five times. The algorithm repeats every 6 runs.</span>
@@ -54,7 +73,7 @@
         </details>
       </div>
 
-      <div class="step">
+      <div class="step" role="tabpanel" id="step-2" aria-labelledby="tab-2" hidden>
         <h3>2 · Place the Signals corners <span class="tag" style="background:#ffd500;color:#4a3c00">yellow</span></h3>
         <p class="goal">Goal: each top corner sits in the right place. Twist doesn't matter yet.</p>
         <ol>
@@ -63,6 +82,13 @@
           <li>Hold the placed corner at <b>front-right-top</b> and run the algorithm. Repeat once if needed.</li>
         </ol>
         <div class="alg"><code>U R U' L' U R' U' L</code><button class="go" data-run="U R U' L' U R' U' L">Run on cube</button></div>
+        <div class="memo"><b>Remember it as <code>[X, L']</code> with <code>X = U R U'</code></b>
+          <p>Split it into two halves of four moves each:</p>
+          <ul>
+            <li><b>First half</b> <code>U R U' · L'</code>: do X, then <code>L'</code>.</li>
+            <li><b>Second half</b> <code>U R' U' · L</code>: undo X, then undo <code>L'</code>.</li>
+          </ul>
+          <p>So the second half is the first with R and L flipped. Undoing <code>U R U'</code> gives <code>U R' U'</code>, and undoing <code>L'</code> gives <code>L</code>. Learn the first half, and the second writes itself.</p></div>
         <button class="drill" data-setup="L' U R U' L U R' U'">Drill: three corners out of place</button>
         <span class="goal">Solve it with one run.</span>
         <details class="sol"><summary>Show solution</summary>
@@ -70,7 +96,7 @@
         </details>
       </div>
 
-      <div class="step">
+      <div class="step" role="tabpanel" id="step-3" aria-labelledby="tab-3" hidden>
         <h3>3 · Twist the Signals to face up <span class="tag" style="background:#ffd500;color:#4a3c00">yellow</span></h3>
         <p class="goal">Goal: yellow on top for all four corners, so the whole cube is aligned.</p>
         <ol>
@@ -80,6 +106,8 @@
           <li>When all four show yellow, the base repairs itself. Turn <code>U</code> to line up the top.</li>
         </ol>
         <div class="alg"><code>R' D' R D</code><button class="go" data-run="R' D' R D">Run on cube</button></div>
+        <div class="memo"><b>Remember it as <code>[R', D']</code>: stage 1 in a mirror</b>
+          <p>Hold a mirror under the cube. In the reflection, top and bottom swap and every turn reverses direction. So <code>R U R' U'</code> becomes <code>R' D' R D</code>: same shape, mirrored frame.</p></div>
         <button class="drill" data-setup="R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'">Drill: two twisted corners</button>
         <span class="goal">Start with the corner at front-right.</span>
         <details class="sol"><summary>Show solution</summary>
@@ -87,11 +115,12 @@
         </details>
       </div>
 
-      <div class="step">
+      <div class="step" role="tabpanel" id="step-4" aria-labelledby="tab-4" hidden>
         <h3>4 · Put it together</h3>
         <p>Press <b>Scramble</b> on the cube and solve it with stages 1, 2 and 3. The badge turns green and says <b>Aligned!</b> when you finish.</p>
         <p class="goal">In Intention Space terms, the base is laid first, then Signals find their places, then they all face the same way. The pieces still carry three dimensions each: alignment organises them, it doesn't separate them.</p>
       </div>
+      <div class="stepnav"><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button></div>
     </div>
   </div>
 </main>
@@ -102,6 +131,17 @@
 <script>
 {
   const cube = IntentionCube.mount(document.getElementById('cube'), { compact: true });
+  const tabs=[...document.querySelectorAll('[role=tab]')];let cur=0;
+  function show(i){cur=Math.max(0,Math.min(tabs.length-1,i));
+    tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===cur);t.tabIndex=j===cur?0:-1;
+      document.getElementById('step-'+j).hidden=j!==cur;});
+    document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===tabs.length-1;
+    try{history.replaceState(null,'','#step-'+cur)}catch(e){}}
+  tabs.forEach((t,j)=>{t.addEventListener('click',()=>show(j));
+    t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(cur+(e.key==='ArrowRight'?1:-1));tabs[cur].focus();}});});
+  document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+  document.getElementById('next').addEventListener('click',()=>show(cur+1));
+  const h=/^#step-(\d)$/.exec(location.hash);show(h?+h[1]:0);
   document.querySelectorAll('[data-run]').forEach(b => b.addEventListener('click', () => cube.run(b.dataset.run)));
   document.querySelectorAll('[data-setup]').forEach(b => b.addEventListener('click', () => {
     cube.setup(b.dataset.setup);

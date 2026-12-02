@@ -153,6 +153,7 @@ The software merely helps navigate it.
 - [Architecture](/architecture/index.html)
 - [Tutorials](/tutorials/index.html)
 - [Research](/research/index.html)
+- [Intention Space Cube](/intention-cube/index.html)
 - [Intention Geometry Rendering](/intention-geometry-rendering/index.html)
 - [Situation Reality and Pulses](/situational_reality_analysis_prompts/index.html) 
 - [Demo](/demo/intention-processor.html)

@@ -15,7 +15,9 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-
 .brand-mark{display:grid;grid-template-columns:repeat(3,9px);gap:2px}
 .brand-mark i{width:9px;height:9px;border-radius:2px}
 nav{display:flex;flex-wrap:wrap;gap:6px}
-nav a{text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:500;font-size:15px}
+nav a{text-decoration:none;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;font-weight:500;font-size:15px;border:1.5px solid var(--ink);background:var(--card)}
+nav a:hover{background:var(--mat)}
+nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
 h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:700}
 h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
@@ -62,7 +64,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:760px){.ic{grid-template-columns:minmax(0,1fr)}}
 .ic-stage{background:var(--mat);border-radius:20px;position:relative;height:clamp(320px,48vw,480px);
   perspective:1100px;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none}
-.ic-compact .ic-stage{height:clamp(300px,40vw,380px)}
+.ic-compact .ic-stage{height:clamp(240px,38vh,360px)}
 .ic-stage:active{cursor:grabbing}
 .ic-stage:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .ic-view{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
@@ -100,3 +102,38 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .sol{margin-top:6px}
 .sol summary{cursor:pointer;font-weight:500;font-size:14px;min-height:40px;display:inline-flex;align-items:center;color:var(--mute)}
 .sol summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+
+/* face + turn picker */
+.ic-faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ic-faces .ic-w{font-weight:600}
+.ic button[data-sel].on{outline:3px solid var(--ink);outline-offset:2px}
+.ic-selname{color:var(--mute);font-weight:400}
+.ic-turns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ic button.ic-turn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:54px;
+  background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ic-turn b{font-size:17px}
+.ic-turn small{font:12px ui-monospace,Menlo,monospace;opacity:.75}
+.ic-netbox summary{cursor:pointer;font-weight:500;font-size:15px;min-height:28px}
+.ic-netbox[open] summary{margin-bottom:8px}
+.ic-compact .ic-panel{padding:12px;margin-bottom:10px}
+.ic-compact .ic-hist{max-height:56px;min-height:36px;padding:8px}
+/* guide tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.step[hidden]{display:none}
+.stepnav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.stepnav button{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.stepnav button:disabled{opacity:.4;cursor:default}
+@media(min-width:900px){.ic-compact .ic-faces{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .ic-compact .ic-stage{height:clamp(220px,34vh,340px)}
+  .ic-compact .ic-turn{min-height:48px}
+  .ic-compact .ic-panel h3:not(:first-child){margin-top:8px}}
+
+.memo{margin:10px 0;padding:12px 14px;border-radius:12px;background:light-dark(#fff6e8,#2a2217);border:1px solid light-dark(#f2d9b3,#4a3a22)}
+.memo>b{display:block;margin-bottom:4px}
+.memo p{margin:4px 0;font-size:15px}
+.memo ul{margin:6px 0;padding-left:20px;font-size:15px}
+.memo code{font-weight:600}
